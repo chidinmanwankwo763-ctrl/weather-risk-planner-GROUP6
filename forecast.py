@@ -24,3 +24,15 @@ class Forecast:
             hourly_data.append(hour_data)
 
         return hourly_data
+
+    
+    def get_hour(self, index):
+        hourly_data = self.get_hourly_data()
+
+        if index < 0 or index >= len(hourly_data):
+            return None
+
+        return hourly_data[index]
+
+    
+
