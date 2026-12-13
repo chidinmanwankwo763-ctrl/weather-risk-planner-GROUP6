@@ -34,5 +34,41 @@ class Forecast:
 
         return hourly_data[index]
 
+
+    def summary(self):
+        hourly_data = self.get_hourly_data()
+
+        if not hourly_data:
+            return "No weather forecast data available."
+
+        temperatures = []
+        rain_chances = []
+        wind_speeds = []
+
+        for hour in hourly_data:
+            if hour.get("temperature_2m") is not None:
+                temperatures.append(hour["temperature_2m"])
+
+            if hour.get("precipitation_probability") is not None:
+                rain_chances.append(hour["precipitation_probability"])
+
+            if hour.get("wind_speed_10m") is not None:
+                wind_speeds.append(hour["wind_speed_10m"])
+
+        result = "Weather Forecast Summary:\n"
+        result += f"Total forecast hours: {len(hourly_data)}\n"
+
+        if temperatures:
+            average = sum(temperatures) / len(temperatures)
+            result += f"Average temperature: {average:.1f}°C\n"
+
+        if rain_chances:
+            result += f"Highest rain probability: {max(rain_chances)}%\n"
+
+        if wind_speeds:
+            result += f"Highest wind speed: {max(wind_speeds)} km/h\n"
+
+        return result
+
     
 
