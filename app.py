@@ -3,6 +3,7 @@
 This file connects all the other modules together.
 Run it with:  python app.py
 """
+#The Tkinter window, and the function that connects everything together (run_check). It also saves and loads history, favourites and plans.
 
 import os
 import threading                       # lets the slow internet work run without freezing the window
